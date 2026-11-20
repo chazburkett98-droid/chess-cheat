@@ -1,0 +1,10 @@
+const fs=require('node:fs');const path=require('node:path');
+const root=path.dirname(require.resolve('stockfish/package.json'));
+const file=fs.readdirSync(path.join(root,'bin')).find(n=>/^stockfish-\d+-lite-single\.js$/.test(n));
+if(!file)throw new Error('Stockfish single-threaded WASM build is missing. Reinstall stockfish.');
+fs.mkdirSync('public/engine',{recursive:true});
+for(const name of [file,file.replace('.js','.wasm')])fs.copyFileSync(path.join(root,'bin',name),path.join('public/engine',name));
+fs.copyFileSync(path.join(root,'Copying.txt'),'public/engine/COPYING.txt');
+const pkg=require('stockfish/package.json');
+fs.writeFileSync('public/engine/manifest.json',JSON.stringify({file,version:pkg.version,name:`Stockfish ${pkg.buildVersion} Lite (WASM)`,source:'https://github.com/nmrugg/stockfish.js',license:'GPL-3.0'}));
+console.log(`Bundled ${file} and WASM for offline analysis.`);

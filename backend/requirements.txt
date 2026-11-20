@@ -1,0 +1,6 @@
+python-chess==1.999
+numpy>=1.26,<3
+opencv-python-headless>=4.10,<5
+onnxruntime>=1.19,<2
+pytest>=8,<10
+pyinstaller>=6,<7

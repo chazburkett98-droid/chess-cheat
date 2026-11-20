@@ -1,0 +1,28 @@
+appId: local.chessvision.desktop
+productName: ChessVision
+asar: true
+directories:
+  output: release
+files:
+  - desktop/**
+  - package.json
+extraResources:
+  - from: .next/standalone
+    to: renderer
+  - from: backend
+    to: backend
+    filter:
+      - "**/*.py"
+  - from: backend-bin
+    to: backend-bin
+  - from: engines
+    to: engines
+  - from: models
+    to: models
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

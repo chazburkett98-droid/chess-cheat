@@ -1,0 +1,3 @@
+Chess recognition: @scoriiu/fenshot 0.1.5, MIT, Kibitzo / contributors. Source and license: https://github.com/scoriiu/fenshot
+ONNX Runtime Web: Microsoft, MIT. https://github.com/microsoft/onnxruntime
+The model uses its own preprocessing; do not pass it to the legacy backend 64x64 RGB adapter.

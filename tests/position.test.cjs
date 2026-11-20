@@ -1,0 +1,13 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {Chess}=require('chess.js');
+const {Bridge}=require('../desktop/bridge.cjs');
+test('starting position has 20 legal moves',()=>assert.equal(new Chess().moves().length,20));
+test('PGN preserves turn and castling history',()=>{const b=new Chess();b.loadPgn('1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. O-O');assert.equal(b.turn(),'b');assert.equal(b.get('g1').type,'k');assert.equal(b.fen().split(' ')[2],'kq');});
+test('castling is a legal move',()=>{const b=new Chess('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1');assert.ok(b.moves().includes('O-O'));assert.ok(b.moves().includes('O-O-O'));});
+test('en passant captures and removes the correct pawn',()=>{const b=new Chess('4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2');b.move('exd6');assert.equal(b.get('d5'),undefined);assert.equal(b.get('d6').type,'p');});
+test('all four promotions are available',()=>{const b=new Chess('4k3/P7/8/8/8/8/8/4K3 w - - 0 1');assert.equal(b.moves({verbose:true}).filter(m=>m.promotion).length,4);});
+test('checkmate and stalemate have no recommendations',()=>{const mate=new Chess('7k/6Q1/6K1/8/8/8/8/8 b - - 0 1');assert.ok(mate.isCheckmate());assert.equal(mate.moves().length,0);const stale=new Chess('7k/5Q2/6K1/8/8/8/8/8 b - - 0 1');assert.ok(stale.isStalemate());});
+test('missing kings and malformed FEN are rejected',()=>{assert.throws(()=>new Chess('8/8/8/8/8/8/8/8 w - - 0 1'));assert.throws(()=>new Chess('bad fen'));});
+test('bridge rejects methods outside the allowlist',async()=>{const b=new Bridge();await assert.rejects(b.request('shell',{command:'anything'}),/Unsupported method/);});
+test('missing Python gives an actionable error and releases requests',async()=>{const old=process.env.CHESSVISION_PYTHON;process.env.CHESSVISION_PYTHON='chessvision-intentionally-absent-python';const b=new Bridge();try{await assert.rejects(b.request('health'),/Python service/);assert.equal(b.pending.size,0);}finally{b.stop();if(old===undefined)delete process.env.CHESSVISION_PYTHON;else process.env.CHESSVISION_PYTHON=old;}});

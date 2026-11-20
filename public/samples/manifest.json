@@ -1,0 +1,38 @@
+[
+  {
+    "name": "starting",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "orientation": "white",
+    "file": "starting.png"
+  },
+  {
+    "name": "midgame",
+    "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 4 6",
+    "orientation": "white",
+    "file": "midgame.png"
+  },
+  {
+    "name": "endgame-black",
+    "fen": "8/8/3k4/8/4K3/8/4P3/8 w - - 0 1",
+    "orientation": "black",
+    "file": "endgame-black.png"
+  },
+  {
+    "name": "castling",
+    "fen": "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+    "orientation": "white",
+    "file": "castling.png"
+  },
+  {
+    "name": "promotion",
+    "fen": "4k3/P7/8/8/8/8/8/4K3 w - - 0 1",
+    "orientation": "white",
+    "file": "promotion.png"
+  },
+  {
+    "name": "checkmate",
+    "fen": "7k/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+    "orientation": "white",
+    "file": "checkmate.png"
+  }
+]

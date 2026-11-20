@@ -1,0 +1,53 @@
+{
+  "name": "chessvision",
+  "description": "Local-first chess screen analysis for Windows",
+  "author": "ChessVision",
+  "main": "desktop/main.cjs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "setup:engine": "node scripts/prepare-engine.cjs",
+    "setup:recognition": "node scripts/prepare-recognition.cjs --install",
+    "setup:desktop": "node node_modules/electron/install.js",
+    "postinstall": "node scripts/prepare-engine.cjs && node scripts/prepare-recognition.cjs",
+    "samples:recognition": "node scripts/generate-recognition-fixtures.cjs",
+    "samples": "node scripts/generate-samples.cjs",
+    "desktop:dev": "node scripts/desktop-dev.mjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:python": ".venv/Scripts/python.exe -m pytest backend/tests -q",
+    "package:service": ".venv/Scripts/python.exe -m PyInstaller --onefile --name chessvision-service --distpath backend-bin --workpath .build/python --specpath .build backend/service.py",
+    "package:win": "node scripts/preflight.cjs && npm run build && node scripts/prepare-renderer.mjs && electron-builder --win"
+  },
+  "dependencies": {
+    "@scoriiu/fenshot": "^0.1.5",
+    "agentation": "^3.0.1",
+    "chess.js": "^1.4.0",
+    "esbuild": "^0.25.12",
+    "next": "^16.4.5",
+    "onnxruntime-web": "^1.26.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "stockfish": "^19.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "^45.3.4",
+    "electron-builder": "^26.18.0",
+    "eslint": "^9",
+    "eslint-config-next": "^16.4.5",
+    "lucide-react": "^1.75.0",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
